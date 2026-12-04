@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.db import 连接
-from app.modules import 析钉栈
+from app.modules import 析钉栈, 悬空键收口
 
 api = APIRouter()
 
@@ -68,3 +68,18 @@ def 半截回填(body: 窗体):
 @api.get("/api/析核对")
 def 析核对():
     return _run(析钉栈.析核对)
+
+
+@api.post("/api/悬空键收口")
+def 悬空键收口接口(body: 窗体):
+    return _run(悬空键收口.收口, body.名键)
+
+
+@api.post("/api/悬空拉起清残")
+def 悬空拉起清残():
+    return _run(悬空键收口.拉起清残)
+
+
+@api.get("/api/悬空点验")
+def 悬空点验(名键: str | None = None):
+    return _run(悬空键收口.点验, 名键)

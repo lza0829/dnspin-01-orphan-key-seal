@@ -88,6 +88,8 @@ th { color: var(--青); font-weight: 700; background: rgba(15,92,90,0.06); }
 }
 .徽 b { display: block; font-size: 1.15rem; color: var(--青); }
 .徽 span { font-size: 0.78rem; opacity: 0.75; }
+.徽 li.警 { border-color: var(--危); background: #f2d9d2; }
+.徽 li.警 b { color: var(--危); }
 .英雄 {
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(2.2rem, 4vw, 3.2rem);

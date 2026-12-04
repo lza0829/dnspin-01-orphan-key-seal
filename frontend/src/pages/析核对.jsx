@@ -29,6 +29,8 @@ export default function 析核对() {
           <li><b>{k.权威可答}</b><span>权威可答</span></li>
           <li><b>{k.命中行}</b><span>命中行</span></li>
           <li><b>{String(k.半截脏)}</b><span>半截脏</span></li>
+          <li className={k.悬空徽 > 0 ? "警" : ""}><b>{k.悬空徽}</b><span>悬空徽</span></li>
+          <li><b>{k.悬空未收}</b><span>悬空未收</span></li>
         </ul>
       )}
     </div>

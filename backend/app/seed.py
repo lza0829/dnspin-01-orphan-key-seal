@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 析钉栈
+from app.modules import 析钉栈, 悬空键收口
 
 空桩说明 = {
     "半截回填回滚": "空桩待实装",
@@ -20,7 +20,6 @@ from app.modules import 析钉栈
     "问询容量闸": "空桩待实装",
     "权威封印写": "空桩待实装",
     "区迁格闸": "空桩待实装",
-    "悬空键收口": "空桩待实装",
     "正负热切": "空桩待实装",
     "掩码继承": "空桩待实装",
     "同票核证": "空桩待实装"
@@ -40,5 +39,6 @@ def 初始化库() -> None:
             析钉栈.清场归零(c)
         else:
             c.commit()
+        悬空键收口.初始化(c)
     finally:
         c.close()

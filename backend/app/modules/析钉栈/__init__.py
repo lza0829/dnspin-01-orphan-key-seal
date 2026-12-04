@@ -5,6 +5,8 @@ import hashlib
 import time
 from typing import Any
 
+from app.modules import 悬空键收口
+
 
 DDL = """
 CREATE TABLE IF NOT EXISTS 问询池 (
@@ -50,7 +52,8 @@ CREATE TABLE IF NOT EXISTS 命中账 (
   问号 TEXT NOT NULL,
   名键 TEXT NOT NULL,
   命中态 TEXT NOT NULL,
-  时 REAL NOT NULL
+  时 REAL NOT NULL,
+  悬空证号 TEXT
 );
 CREATE TABLE IF NOT EXISTS 空桩 (
   名 TEXT PRIMARY KEY,
@@ -215,7 +218,15 @@ def 析核对(c) -> dict:
     开源 = c.execute("SELECT COUNT(*) FROM 权威源 WHERE 态='开'").fetchone()[0]
     环占用对齐 = 正活 >= 0 and 开源 > 0
     水位未越尾 = True
-    核对位 = "通过" if (环占用对齐 and not 半截脏 and 命中 >= 0) else "未齐"
+    # 悬空键收口：比对交名键、悬空证有无、命中态、核对点；徽与核证同源
+    悬空行 = 悬空键收口.点验明细(c)
+    徽 = 悬空键收口.悬空徽(c)
+    收口脏 = 悬空键收口.收口半截脏(c)
+    核对位 = (
+        "通过"
+        if (环占用对齐 and not 半截脏 and not 收口脏 and not 悬空行 and 命中 >= 0)
+        else "未齐"
+    )
     return {
         "核对位": 核对位,
         "正格活": 正活,
@@ -225,6 +236,11 @@ def 析核对(c) -> dict:
         "半截脏": 半截脏,
         "环占用对齐": 环占用对齐,
         "水位未越尾": 水位未越尾,
+        "悬空徽": 徽,
+        "悬空未收": len(悬空行),
+        "悬空行": 悬空行,
+        "收口半截脏": 收口脏,
+        "错码": 悬空键收口.错码未收 if 悬空行 else None,
     }
 
 
@@ -253,4 +269,5 @@ def 情概况(c) -> dict:
         "命中": c.execute("SELECT COUNT(*) FROM 命中账").fetchone()[0],
         "权威开": c.execute("SELECT COUNT(*) FROM 权威源 WHERE 态='开'").fetchone()[0],
         "空桩": c.execute("SELECT COUNT(*) FROM 空桩").fetchone()[0],
+        "悬空徽": 悬空键收口.悬空徽(c),
     }

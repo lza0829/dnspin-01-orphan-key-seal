@@ -31,6 +31,7 @@ export default function 析情屏() {
           <li><b>{g.命中}</b><span>命中账</span></li>
           <li><b>{g.权威开}</b><span>权威开</span></li>
           <li><b>{g.空桩}</b><span>空桩</span></li>
+          <li className={g.悬空徽 > 0 ? "警" : ""}><b>{g.悬空徽}</b><span>悬空徽</span></li>
         </ul>
       )}
     </div>

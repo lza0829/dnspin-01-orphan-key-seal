@@ -1,0 +1,3 @@
+账号|名键|命中态|悬空证号
+账-悬-1|orphan.seal|废|悬收-orphan.seal-001
+账-悬-2|orphan.seal|废|悬收-orphan.seal-002
